@@ -170,3 +170,7 @@ a.bouton,a.bouton.gros,button{font-family:Inter,system-ui,sans-serif}
 .source{font-size:.92rem;color:#3b4458;background:#fff;border-left:3px solid #d6001c;padding:8px 12px;margin:0 0 18px}
 .source a{color:#002b5c}
 .puces .theme{display:inline-block;font-size:.72rem;font-weight:600;color:#002b5c;background:#e8edf5;border-radius:3px;padding:0 6px;margin-left:4px;vertical-align:1px}
+td.ia{min-width:9em;font-size:.9rem}
+td.ia details summary{cursor:pointer;color:#002b5c}
+td.ia .comm{font-size:.82rem;color:#3b4458;background:#f4f6fa;border-radius:4px;padding:6px 8px;margin:4px 0;max-width:26em;white-space:normal}
+td.ia button.reprendre{margin:2px 0 0;padding:2px 8px;font-size:.8rem;background:#fff;color:#002b5c;border:1px solid #002b5c}

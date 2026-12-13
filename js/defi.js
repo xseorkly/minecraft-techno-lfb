@@ -445,6 +445,35 @@
     return doc;
   }
 
+  // Texte des réponses SANS aucun nom (pour la correction par IA chez le professeur).
+  function texteReponses() {
+    const L = [`Défi ${D.code} · ${D.titre} (${NIV} · ${D.notion})`, ""];
+    const rep = k => (val(k).trim() ? "« " + val(k).trim() + " »" : "(pas de réponse)");
+    for (const b of PDF) {
+      if (b.h2) L.push("", "## " + b.h2);
+      else if (b.h3) L.push("", "### " + b.h3);
+      else if (b.t) L.push(b.t);
+      else if (b.trous) L.push(b.trous.map(m => (m.s != null ? m.s : "[" + (val(m.k).trim() || "…") + "]")).join(""));
+      else if (b.rep) L.push("Réponse : " + rep(b.rep));
+      else if (b.qa) L.push(b.qa[0] + " → " + rep(b.qa[1]));
+      else if (b.coche) L.push((val(b.coche[1]) === "1" ? "[x] " : "[ ] ") + b.coche[0]);
+      else if (b.img) L.push("[image de blocs MakeCode]");
+      else if (b.tableau) {
+        L.push(b.tableau.join(" | "));
+        b.rangs.forEach(r => L.push(r.map(c => (c.k ? rep(c.k) : c.s)).join(" | ")));
+      } else if (b.grille) {
+        const g = b.grille, etat = ["vide", "gris (pierre)", "croix (vidée)"];
+        L.push("Grille coloriée par l'élève (colonnes : " + g.colonnes.join(", ") + ") :");
+        g.lignes.forEach((l, a) => L.push("  " + l + " : " + g.colonnes.map((c, i) => c + " = " + etat[parseInt(val(`${b.k}_${a}_${i}`) || "0", 10)]).join(" ; ")));
+      } else if (b.ordre) {
+        b.ordre.items.forEach(([l, t]) => L.push(l + " : " + t));
+        const o = []; for (let i = 0; i < b.ordre.n; i++) o.push(val("ordre" + i).trim().toUpperCase() || "_");
+        L.push("Ordre choisi par l'élève : " + o.join(" "));
+      } else if (b.algo) b.algo.forEach((l, i) => L.push(`${i + 1}. ` + (l.texte ? l.texte : `${l.amorce[0]}[${val("alg" + i).trim() || "…"}]${l.amorce[1]}`)));
+    }
+    return L.join("\n").slice(0, 40000);
+  }
+
   const sansAccents = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-|-$/g, "");
   function identite() {
     const membres = EQUIPE.map(m => ({ nom: m.nom.trim(), prenom: m.prenom.trim(), classe: m.classe.trim() }));
@@ -486,12 +515,12 @@
 
   const C = window.CONFIG || {};
   /** Envoie un fichier (base64) au script Google du professeur. */
-  async function deposer(ident, type, data) {
+  async function deposer(ident, type, data, texte) {
     const rep = await fetch(C.URL_ENVOI, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: "depot", cle: C.CLE, type, defi: D.code, niveau: NIV, classe: ident.classe,
-        nom: ident.nom, prenom: ident.prenom, membres: ident.membres, data })
+        nom: ident.nom, prenom: ident.prenom, membres: ident.membres, data, texte: texte || "" })
     });
     const r = await rep.json();
     if (!r.ok) throw new Error(r.erreur || "refusé");
@@ -508,7 +537,7 @@
     try {
       const doc = await fabriquerPDF(ident);
       dire("Envoi au professeur…");
-      const nom = await deposer(ident, "fiche", doc.output("datauristring").split(",")[1]);
+      const nom = await deposer(ident, "fiche", doc.output("datauristring").split(",")[1], texteReponses());
       localStorage.setItem(CLE_REP + "_envoye", new Date().toLocaleDateString("fr-FR"));
       dire("✔ C'est envoyé ! Ton professeur a reçu ta fiche (" + nom + ").", "ok");
     } catch (e) {

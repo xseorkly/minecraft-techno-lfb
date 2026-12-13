@@ -43,10 +43,10 @@ table.travaux select,table.travaux input[type=text]{font-size:.88rem;padding:3px
 </section>
 <section class="bloc" id="vueListe">
 <div class="compte" id="compte"></div>
-<p><button type="button" id="zip">⬇ Télécharger la sélection (.zip)</button> <button type="button" class="danger" id="supprSel">🗑 Supprimer la sélection</button> <span class="aide" id="zipInfo"></span></p>
+<p><button type="button" id="zip">⬇ Télécharger la sélection (.zip)</button> <button type="button" class="secondaire" id="iaSel">🤖 Corriger la sélection avec l'IA</button> <button type="button" class="danger" id="supprSel">🗑 Supprimer la sélection</button> <span class="aide" id="zipInfo"></span></p>
 <div style="overflow:auto"><table class="travaux"><thead><tr>
 <th data-c="sel" style="cursor:default"><input type="checkbox" id="tout" title="Tout cocher"></th>
-<th data-c="date">Date</th><th data-c="classe">Classe</th><th data-c="defi">Défi</th><th data-c="eleves">Élèves</th><th data-c="type">Type</th><th data-c="fichier">Fichier</th><th data-c="statut">Statut</th><th data-c="note">Note</th><th data-c="sel" style="cursor:default"></th>
+<th data-c="date">Date</th><th data-c="classe">Classe</th><th data-c="defi">Défi</th><th data-c="eleves">Élèves</th><th data-c="type">Type</th><th data-c="fichier">Fichier</th><th data-c="statut">Statut</th><th data-c="noteIA">Note IA</th><th data-c="note">Note</th><th data-c="sel" style="cursor:default"></th>
 </tr></thead><tbody id="lignes"></tbody></table></div>
 </section>
 <section class="bloc" id="vueCroise" hidden>
@@ -98,9 +98,18 @@ table.travaux select,table.travaux input[type=text]{font-size:.88rem;padding:3px
       <td><input type="checkbox" class="sel"></td><td>${fmt(l.date)}</td><td>${esc(l.classe)}</td><td>${esc(l.defi)}</td><td>${esc(l.eleves)}</td>
       <td>${l.type==="monde"?"🌍 monde":"📄 fiche"}</td><td><a href="${esc(l.lien)}" target="_blank" rel="noopener">${esc(l.fichier)}</a></td>
       <td><select class="statut">${["","vu","à revoir","validé"].map(s=>`<option value="${s}" ${l.statut===s?"selected":""}>${s||"—"}</option>`).join("")}</select></td>
+      <td class="ia">${celluleIA(l)}</td>
       <td><input type="text" class="note" value="${esc(l.note)}" placeholder="note…"></td>
       <td><button type="button" class="suppr" title="Supprimer ce travail">🗑</button></td></tr>`).join("");
     $("tout").checked=false;
+  }
+  function celluleIA(l){
+    if(l.type!=="fiche") return "";
+    if(l.noteIA!==""&&l.noteIA!=null) return `<details><summary><b>${esc(l.noteIA)}</b> / 20</summary><div class="comm">${esc(l.commentaireIA).replace(/\n/g,"<br>")}</div></details>
+      <button type="button" class="reprendre" title="Mettre la note de l'IA dans la colonne Note">⇨ reprendre</button>`;
+    if(/attente/.test(l.etatIA)) return '<span class="aide">⏳ en attente</span>';
+    if(/erreur/.test(l.etatIA)) return `<span class="aide" title="${esc(l.etatIA)}">⚠ erreur</span>`;
+    return l.aTexte?'<span class="aide">—</span>':'<span class="aide" title="Fiche envoyée avant la correction IA">—</span>';
   }
   function croise(){
     const v=filtrees(true), eleves=new Map();
@@ -149,6 +158,21 @@ table.travaux select,table.travaux input[type=text]{font-size:.88rem;padding:3px
     catch(e){ info.textContent=/action inconnue/.test(e.message)?"Échec : le script Google n'est pas encore à jour (déployez la nouvelle version).":"Échec : "+e.message; }
   }
   $("lignes").addEventListener("click",ev=>{const b=ev.target.closest(".suppr");if(b) supprimer([b.closest("tr").dataset.id]);});
+  // reprendre la note proposée par l'IA (le professeur valide)
+  $("lignes").addEventListener("click",async ev=>{const b=ev.target.closest(".reprendre");if(!b)return;
+    const tr=b.closest("tr"),l=L.find(x=>x.id===tr.dataset.id); l.note=String(l.noteIA).replace(".",",")+"/20";
+    tr.querySelector(".note").value=l.note;
+    try{ await appel({action:"statut",id:l.id,note:l.note}); }catch(e){ alert("Non enregistré : "+e.message); }});
+  // corriger maintenant avec l'IA (5 fiches au plus à la fois)
+  $("iaSel").addEventListener("click",async()=>{
+    const info=$("zipInfo"), ids=[...document.querySelectorAll("#lignes .sel:checked")].map(c=>c.closest("tr").dataset.id).filter(id=>(L.find(l=>l.id===id)||{}).type==="fiche");
+    if(!ids.length){info.textContent="Cochez d'abord des fiches.";return;}
+    if(ids.length>5) info.textContent="Correction des 5 premières fiches (limite gratuite)…"; else info.textContent="Correction par l'IA ("+ids.length+" fiche(s)), patientez…";
+    try{ const j=await appel({action:"corriger",ids:ids.slice(0,5)});
+      (j.lignes||[]).forEach(r=>{const l=L.find(x=>x.id===r.id); if(l) Object.assign(l,r);}); afficher();
+      const ok=(j.lignes||[]).filter(r=>r.etatIA==="fait").length; info.textContent="✔ "+ok+" fiche(s) corrigée(s) par l'IA. Vérifiez avant de reprendre la note.";
+    }catch(e){ info.textContent="Échec : "+e.message; }
+  });
   $("supprSel").addEventListener("click",()=>supprimer([...document.querySelectorAll("#lignes .sel:checked")].map(c=>c.closest("tr").dataset.id)));
   $("croise").addEventListener("click",ev=>{const td=ev.target.closest("td[data-defi]");if(!td)return;
     $("fClasse").value=td.dataset.classe;$("fDefi").value=td.dataset.defi;basculer("liste");});
