@@ -160,3 +160,10 @@ footer.pied{background:#002b5c;color:#dfe6f2}footer.pied a{color:#fff}
 input[type=password]{font:inherit;padding:8px 10px;border:1px solid #c5cbd6;border-radius:4px}
 .prof{--niv:#002b5c}
 a.bouton,a.bouton.gros,button{font-family:Inter,system-ui,sans-serif}
+.photos{grid-template-columns:2fr 1fr;grid-template-rows:auto auto}
+.photos figure{margin:0;background:#fff;border:1px solid #e3e6ec;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.photos figure img{width:100%;height:100%;object-fit:cover;display:block;flex:1;min-height:0}
+.photos figure:not(.grande) img{aspect-ratio:16/10}
+.photos .grande{grid-row:span 2}
+.photos figcaption{font-size:.88rem;color:#3b4458;padding:8px 12px;border-top:3px solid #002b5c}
+@media(max-width:820px){.photos{grid-template-columns:1fr}.photos .grande{grid-row:auto}}
