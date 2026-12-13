@@ -1,0 +1,3 @@
+Mondes élèves NxDy.mcworld, copiés par construire_site.py depuis defis-minecraft/mcworld/eleves/
+(fabriqués sans le jeu par defis-minecraft/mcworld/outil/generer_mcworld.py).
+Les mondes corrigés sont chiffrés dans prof/NxDy_monde.bin (coin professeur).

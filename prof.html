@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Coin professeur</title><link rel="stylesheet" href="css.css"></head>
+<body class="prof">
+<header class="nav"><a class="marque" href="index.html"><span class="logo"></span><span>Défis Code Builder<small>Lycée français Jean Monnet · Bruxelles</small></span></a>
+<nav><a href="index.html">Accueil</a><a href="defis.html">Les défis</a><a href="prof.html" class="actif">Coin prof</a></nav></header>
+<div class="fil-ariane"><a href="index.html">Accueil</a> › Coin prof · <a href="defis.html">voir le site élève</a></div>
+<main>
+<section class="bloc" id="porte">
+<h2>Coin professeur</h2>
+<p>Les corrigés sont chiffrés : ils ne s'ouvrent qu'avec le mot de passe.</p>
+<form id="f"><input type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password"> <button>Entrer</button></form>
+<div id="message" role="status"></div>
+</section>
+<div id="contenu" hidden>
+<section class="bloc"><h2>Travaux des élèves</h2>
+<p>Les fiches et les mondes envoyés par les élèves arrivent dans votre Google Drive (un dossier par classe, puis par défi) et dans le registre.</p>
+<p><a class="bouton" href="admin.html">📂 Administration des travaux</a></p></section>
+<section class="bloc"><h2>Documents généraux</h2>
+<div class="defi-prof"><strong>Mode d'emploi (début des fiches profs)</strong><button data-f="guide" data-type="pdf">Ouvrir</button></div>
+<div class="defi-prof"><strong>Toutes les fiches professeur</strong><button data-f="toutes" data-type="pdf">Ouvrir</button></div>
+<div class="defi-prof"><strong>Toutes les fiches élève</strong><button data-f="toutes_eleves" data-type="pdf">Ouvrir</button></div>
+<div class="defi-prof"><strong>Les 36 mondes (18 élève + 18 corrigés)</strong><button data-f="mondes_zip" data-type="fichier" data-nom="Mondes_defis.zip">⬇ Zip</button></div>
+<div class="defi-prof"><strong>Tous les programmes Python (départ + solution)</strong><button data-f="programmes_zip" data-type="fichier" data-nom="Programmes_defis.zip">⬇ Zip</button></div>
+<div class="defi-prof"><strong>Programme Code Builder qui construit les mondes en jeu (« eleve N » / « corrige N »)</strong><button data-f="mondes_par_defi" data-type="py">Voir</button><button data-f="mondes_par_defi" data-type="fichier" data-nom="mondes_par_defi.py">⬇ .py</button></div>
+<div class="defi-prof"><strong>Outil qui fabrique les .mcworld sans le jeu (Python 3)</strong><button data-f="outil_zip" data-type="fichier" data-nom="outil_mcworld.zip">⬇ Zip</button></div>
+<p class="aide">Les mondes se téléchargent défi par défi ci-dessous. Double-clique sur un fichier .mcworld pour l'ouvrir dans Minecraft Education. Le monde corrigé contient la construction terminée, sans programme : le programme solution se colle dans Code Builder.</p>
+</section>
+<section class="bloc"><h2>Corrigés par défi</h2>
+<div class="aide"><strong>Faire marcher le défi corrigé en 1 minute</strong> (le programme n'est pas dans le monde, Minecraft ne l'enregistre pas) :
+<ol><li>Télécharge et ouvre le <em>Monde corrigé</em> du défi.</li>
+<li>Clique sur <em>📋 Copier le programme corrigé</em>.</li>
+<li>Dans le jeu : touche C, MakeCode, Nouveau projet, onglet Python.</li>
+<li>Ctrl + A, puis Ctrl + V, puis ▶ (lancer). Ferme Code Builder et teste dans le chat.</li></ol></div><div id="liste"></div><pre class="code" id="code" hidden></pre></section>
+</div>
+</main>
+<script>document.write('<script src="data/defis.js?t='+Date.now()+'"><\/script>');</script>
+<script>
+(function(){
+  const msg=document.getElementById("message");
+  let CLE=null;
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  async function cle(mdp){
+    const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(mdp),"PBKDF2",false,["deriveKey"]);
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(PROF.sel),iterations:PROF.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  }
+  async function dechiffre(nom){
+    const r=await fetch("prof/"+nom+".bin",{cache:"no-store"}); if(!r.ok) throw new Error("fichier absent");
+    const b=new Uint8Array(await r.arrayBuffer());
+    return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},CLE,b.slice(12)));
+  }
+  async function entrer(mdp){
+    try{
+      CLE=await cle(mdp);
+      const v=new TextDecoder().decode(await dechiffre("verif"));
+      if(v!=="ok-defis") throw 0;
+      sessionStorage.setItem("prof",mdp);
+      document.getElementById("porte").hidden=true;
+      document.getElementById("contenu").hidden=false;
+      afficher();
+    }catch(e){CLE=null;msg.className="erreur";msg.textContent="Mot de passe incorrect.";}
+  }
+  function afficher(){
+    const l=document.getElementById("liste");
+    for(const niv of ["N1","N2","N3"]){
+      const h=document.createElement("h3");h.textContent=NIVEAUX[niv].nom;l.appendChild(h);
+      for(const d of DEFIS.filter(x=>x.niveau===niv)){
+        const nn=d.code;
+        const div=document.createElement("div");div.className="defi-prof";
+        div.innerHTML=`<strong>Défi ${d.code} · ${d.titre}</strong>
+          <button data-f="${nn}" data-type="pdf">Fiche prof (PDF)</button>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="fiches/${nn}.pdf" target="_blank">Fiche élève (PDF)</a>
+          <button data-f="${nn}_solution" data-type="copier" class="copier">📋 Copier le programme corrigé</button>
+          <button data-f="${nn}_solution" data-type="py">Programme solution</button>
+          <button data-f="${nn}_solution" data-type="fichier" data-nom="${nn}_solution.py">⬇ solution.py</button>
+          <button data-f="${nn}_depart" data-type="py">Programme de départ</button>
+          <button data-f="${nn}_depart" data-type="fichier" data-nom="${nn}_depart.py">⬇ depart.py</button>
+          <button data-f="${nn}_monde" data-type="mcworld">🌍 Monde corrigé</button>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="mondes/${nn}.mcworld" download="${nn}_eleve.mcworld">🌍 Monde élève</a>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="defi.html?d=${nn}">Page élève</a>`;
+        l.appendChild(div);
+      }
+    }
+  }
+  document.getElementById("contenu").addEventListener("click",async ev=>{
+    const b=ev.target.closest("button[data-f]"); if(!b) return;
+    try{
+      const o=await dechiffre(b.dataset.f);
+      if(b.dataset.type==="copier"){
+        const t=new TextDecoder().decode(o);
+        try{await navigator.clipboard.writeText(t);}
+        catch(e){const z=document.createElement("textarea");z.value=t;document.body.appendChild(z);z.select();document.execCommand("copy");z.remove();}
+        const avant=b.textContent;b.textContent="✔ Copié ! C, MakeCode, Python, Ctrl+A, Ctrl+V, ▶";
+        setTimeout(()=>{b.textContent=avant;},4000);
+      }else if(b.dataset.type==="mcworld"||b.dataset.type==="fichier"){
+        const url=URL.createObjectURL(new Blob([o],{type:"application/octet-stream"}));
+        const a=document.createElement("a");a.href=url;a.download=b.dataset.nom||b.dataset.f.replace("_monde","")+"_corrige.mcworld";
+        document.body.appendChild(a);a.click();a.remove();
+      }else if(b.dataset.type==="pdf"){
+        const url=URL.createObjectURL(new Blob([o],{type:"application/pdf"}));
+        const w=window.open(url,"_blank");
+        if(!w){const a=document.createElement("a");a.href=url;a.download=b.dataset.f+".pdf";a.click();}
+      }else{
+        const c=document.getElementById("code");c.hidden=false;
+        c.textContent="# "+b.dataset.f+".py\n"+new TextDecoder().decode(o);
+        b.closest(".defi-prof").after(c);
+      }
+    }catch(e){alert("Impossible d'ouvrir ce fichier : "+e.message);}
+  });
+  document.getElementById("f").addEventListener("submit",ev=>{ev.preventDefault();entrer(document.getElementById("mdp").value);});
+  const m=sessionStorage.getItem("prof"); if(m) entrer(m);
+})();
+</script>
+<footer class="pied"><div><strong>Lycée français Jean Monnet</strong> · Bruxelles · Établissement de l'AEFE</div><p class="mention">Site pédagogique non officiel. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
+</body></html>

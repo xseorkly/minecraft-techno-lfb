@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défis Minecraft</title><link rel="stylesheet" href="css.css"></head>
+<body>
+<header class="nav"><a class="marque" href="index.html"><span class="logo"></span><span>Défis Code Builder<small>Lycée français Jean Monnet · Bruxelles</small></span></a>
+<nav><a href="index.html">Accueil</a><a href="defis.html" class="actif">Les défis</a><a href="prof.html">Coin prof</a></nav></header>
+<div class="fil-ariane" id="fil"></div>
+<main id="main"></main>
+
+<script src="data/defis.js"></script>
+<script>
+const n="N"+new URLSearchParams(location.search).get("n");
+const m=document.getElementById("main");
+if(!NIVEAUX[n]){location.href="index.html";}
+else{
+  document.body.className="n"+n;document.title="Défis · "+NIVEAUX[n].nom;
+  document.getElementById("fil").innerHTML='<a href="index.html">Accueil</a> › <a href="defis.html">Les défis</a> › '+NIVEAUX[n].nom;
+  m.innerHTML=`<h2>${NIVEAUX[n].titre}</h2><p class="aide">${NIVEAUX[n].part}</p><ul class="liste" id="l"></ul>`;
+  const l=document.getElementById("l");
+  for(const d of DEFIS.filter(d=>d.niveau===n)){
+    const deja=localStorage.getItem("defi_"+d.n+"_envoye");
+    const li=document.createElement("li");
+    li.innerHTML=`<a href="defi.html?d=${d.code}"><span class="num">${d.code}</span><span><strong>${d.titre}</strong><br><span class="aide">${d.notion} · ${d.duree}</span></span><span class="etat">${deja?"✔ envoyé le "+deja:""}</span></a>`;
+    l.appendChild(li);
+  }
+}
+</script>
+<footer class="pied"><div><strong>Lycée français Jean Monnet</strong> · Bruxelles · Établissement de l'AEFE</div><p class="mention">Site pédagogique non officiel. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
+</body></html>
