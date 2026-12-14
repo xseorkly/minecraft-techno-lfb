@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démarrer un défi</title><link rel="stylesheet" href="css.css"></head>
+<body>
+<header class="nav"><a class="marque" href="index.html"><span class="logo"></span><span>Défis Code Builder<small>Lycée français Jean Monnet · Bruxelles</small></span></a>
+<nav><a href="index.html">Accueil</a><a href="demarrer.html" class="actif">Démarrer un défi</a><a href="defis.html">Les défis</a><a href="prof.html">Coin prof</a></nav></header>
+<div class="fil-ariane" id="fil"><a href="index.html">Accueil</a> › <a href="defis.html">Les défis</a> › Démarrer un défi</div>
+<main id="main" class="demarrer"></main>
+<script src="data/defis.js"></script>
+<script src="data/demarrer.js"></script>
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const q = (new URLSearchParams(location.search).get("d") || "").toUpperCase();
+  const D = (window.DEFIS || []).find(x => x.code === q);
+  const M = window.DEMARRER;
+  // Avec ?d=N1D1, les noms de fichier et de monde sont ceux du défi.
+  const perso = t => esc(D ? t.split("NxDy").join(D.code) : t).replace(/▶/g, '<b class="play">▶</b>');
+  if (D) {
+    document.body.className = "n" + D.niveau;
+    document.getElementById("fil").innerHTML += ` · <a href="defi.html?d=${D.code}">Défi ${D.code}</a>`;
+  }
+  let h = `<h2>🟢 ${esc(M.titre)}</h2><p class="lead">${esc(M.sous_titre)}${D ? ` Les noms de fichier ci-dessous sont ceux du défi <strong>${D.code} · ${esc(D.titre)}</strong>.` : ""}</p>`;
+  if (D) h += `<p><a class="bouton" href="defi.html?d=${D.code}">⬅ Retour à mon défi ${D.code}</a></p>`;
+  h += `<ol class="dem-etapes">` + M.etapes.map((e, k) => `<li class="bloc"><div class="dem-n">${k + 1}</div><div class="dem-c">
+    <h3>${esc(e.titre)}</h3><p>${perso(e.texte)}</p>
+    ${e.img.length ? `<div class="dem-img n${e.img.length}">${e.img.map(i => `<a href="${i}" target="_blank"><img src="${i}" alt="Capture d'écran : ${esc(e.titre)}" loading="lazy"></a>`).join("")}</div>` : ""}
+    </div></li>`).join("") + `</ol>`;
+  h += `<section class="bloc depannage"><h2>❓ Ça ne marche pas ?</h2><dl>` +
+    M.depannage.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${perso(b)}</dd>`).join("") + `</dl></section>`;
+  h += D ? `<p><a class="bouton" href="defi.html?d=${D.code}">⬅ Retour à mon défi ${D.code}</a></p>` : `<p><a class="bouton" href="defis.html">Choisir mon défi ➜</a></p>`;
+  document.getElementById("main").innerHTML = h;
+})();
+</script>
+<footer class="pied"><div><strong>Lycée français Jean Monnet</strong> · Bruxelles · Établissement de l'AEFE</div><p class="credit">Site conçu lors de la formation AEFE du 11 décembre 2026, sous la direction de Fehmi KLABI, EF2D Technologie. Réalisé avec l'aide de Claude (Anthropic).</p><p class="mention">Site pédagogique non officiel. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
+</body></html>

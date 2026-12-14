@@ -27,10 +27,11 @@ window.DEFIS = [
   "notion": "Coordonnées, bloc « remplir »",
   "situation": "Le jardinier du village veut un muret pour protéger ses semis. Tu poses la première rangée à la main, puis ton programme monte le muret.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Repère le bloc de départ et le bloc de fin dans ta parcelle.",
    "Pose ta rangée de 7 blocs de pierre au-dessus d'eux, entre les deux.",
-   "Fais le travail sur cette page (parties a à e).",
-   "Ouvre ton programme de départ dans Code Builder (partie e), ajoute le bloc manquant, clique sur ▶, puis tape « muret » dans le chat.",
+   "Fais le travail sur cette page (parties a à d).",
+   "Dans Code Builder, ajoute le bloc manquant, clique sur ▶, puis tape « muret » dans le chat.",
    "Ajoute les torches, puis complète « Je retiens »."
   ],
   "tp": "/tp @s 8 10 -2 facing 8 10 8",
@@ -163,17 +164,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N1D1 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N1D1 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N1D1_eleve.mcworld",
+  "nom_monde": "Defi N1D1 eleve",
   "depart_py": "def on_chat_muret():\n    blocks.fill(STONE, world(2, 11, 8), world(8, 11, 8), FillOperation.REPLACE)\n    # À COMPLÉTER : ajoute le bloc qui pose la rangée du dessus\nplayer.on_chat(\"muret\", on_chat_muret)\n",
   "deja_la": [
    "« lors de la commande de chat » avec le mot muret",
@@ -206,8 +198,9 @@ window.DEFIS = [
   "notion": "Séquence d'instructions",
   "situation": "Le village a besoin d'un mur d'enceinte avec un passage. Ton programme construit le mur et perce l'ouverture.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Repère les 3 blocs repères : départ, fin et porte.",
-   "Fais le travail sur cette page (parties a à e).",
+   "Fais le travail sur cette page (parties a à d).",
    "Complète le programme, puis tape « mur » dans le chat.",
    "Place la porte en bois dans l'ouverture.",
    "Construis les deux tours."
@@ -335,17 +328,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N1D2 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N1D2 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N1D2_eleve.mcworld",
+  "nom_monde": "Defi N1D2 eleve",
   "depart_py": "def on_chat_mur():\n    blocks.fill(STONE, world(21, 10, 8), world(27, 12, 8), FillOperation.REPLACE)\n    # À COMPLÉTER : ajoute le bloc qui perce l'emplacement de la porte\nplayer.on_chat(\"mur\", on_chat_mur)\n",
   "deja_la": [
    "« lors de la commande de chat » avec le mot mur",
@@ -378,8 +362,9 @@ window.DEFIS = [
   "notion": "Séquence : plein puis creux",
   "situation": "Un randonneur cherche un abri pour la nuit. Ton programme construit une cabane en bois, à toi de l'aménager.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Repère les blocs de départ, de fin et le bloc porte.",
-   "Fais le travail sur cette page (parties a à e).",
+   "Fais le travail sur cette page (parties a à d).",
    "Ajoute les 2 blocs « remplir » manquants, puis tape « cabane » dans le chat.",
    "Entre dans la cabane : place la porte, les fenêtres et la torche."
   ],
@@ -514,17 +499,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N1D3 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N1D3 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N1D3_eleve.mcworld",
+  "nom_monde": "Defi N1D3 eleve",
   "depart_py": "def on_chat_cabane():\n    blocks.fill(PLANKS_OAK, world(43, 10, 3), world(47, 13, 7), FillOperation.REPLACE)\n    # À COMPLÉTER : vide l'intérieur de la cabane\n    # À COMPLÉTER : perce la porte\nplayer.on_chat(\"cabane\", on_chat_cabane)\n",
   "deja_la": [
    "« lors de la commande de chat » avec le mot cabane",
@@ -557,8 +533,9 @@ window.DEFIS = [
   "notion": "Placer un bloc à une position (x, y, z)",
   "situation": "La mairie organise un concours de jardins. Tu clôtures ton jardin, puis ton programme le fleurit d'un seul mot.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis la clôture d'un angle à l'autre, puis place le portillon au-dessus du bloc porte.",
-   "Fais le travail sur cette page (parties a à e).",
+   "Fais le travail sur cette page (parties a à d).",
    "Complète le programme et tape « fleurs »."
   ],
   "tp": "/tp @s 68 10 -2 facing 68 10 8",
@@ -706,17 +683,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N1D4 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N1D4 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N1D4_eleve.mcworld",
+  "nom_monde": "Defi N1D4 eleve",
   "depart_py": "def on_chat_fleurs():\n    blocks.place(POPPY, world(65, 10, 5))\n    blocks.place(YELLOW_FLOWER, world(67, 10, 5))\n    # À COMPLÉTER : plante la 3e fleur\n    # À COMPLÉTER : plante la 4e fleur\nplayer.on_chat(\"fleurs\", on_chat_fleurs)\n",
   "deja_la": [
    "« lors de la commande de chat » avec le mot fleurs",
@@ -749,8 +717,9 @@ window.DEFIS = [
   "notion": "Événement → actionneur",
   "situation": "Dans cette petite pièce, la lampe s'allume quand on lui parle ! Tu construis la pièce et tu programmes l'interrupteur.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis la pièce autour de la lampe.",
-   "Fais le travail sur cette page (parties a à e).",
+   "Fais le travail sur cette page (parties a à d).",
    "Teste « allume » : la lampe s'allume.",
    "Crée la commande « eteins », teste-la, puis vérifie tes réponses du vrai/faux."
   ],
@@ -888,17 +857,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N1D5 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N1D5 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N1D5_eleve.mcworld",
+  "nom_monde": "Defi N1D5 eleve",
   "depart_py": "def on_chat_allume():\n    blocks.place(REDSTONE_BLOCK, world(87, 9, 7))\nplayer.on_chat(\"allume\", on_chat_allume)\n\n# À COMPLÉTER : crée la commande qui éteint la lampe\n",
   "deja_la": [
    "la commande « allume » complète"
@@ -931,8 +891,9 @@ window.DEFIS = [
   "notion": "Réinvestissement : construction + événements",
   "situation": "Tu es architecte : construis une maison complète et programme son éclairage.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis les murs, la porte, les fenêtres et le toit.",
-   "Fais le travail sur cette page (parties a à e), dont ton plan de tests.",
+   "Fais le travail sur cette page (parties a à d), dont ton plan de tests.",
    "Complète « allume », crée « eteins » et « veilleuse », puis fais tes tests.",
    "Aménage l'intérieur."
   ],
@@ -1142,17 +1103,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N1D6 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N1D6 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N1D6_eleve.mcworld",
+  "nom_monde": "Defi N1D6 eleve",
   "depart_py": "def on_chat_allume():\n    blocks.place(REDSTONE_BLOCK, world(105, 9, 6))\n    # À COMPLÉTER : allume aussi la 2e lampe\nplayer.on_chat(\"allume\", on_chat_allume)\n\n# À COMPLÉTER : crée la commande « eteins » (les 2 lampes s'éteignent)\n\n# À COMPLÉTER : crée la commande « veilleuse » (seule la lampe 1 reste allumée)\n",
   "deja_la": [
    "la commande « allume », avec le bloc « placer » de la lampe 1"
@@ -1188,8 +1140,9 @@ window.DEFIS = [
   "notion": "Reprise du niveau 1 : commande → actionneur, avec message",
   "situation": "Le château a une porte en fer : impossible de l'ouvrir à la main. Seul ton programme peut l'actionner.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis le mur et place la porte en fer.",
-   "Fais le travail sur cette page (parties a à e) avant d'ouvrir Code Builder.",
+   "Fais le travail sur cette page (parties a à d) avant de compléter les blocs.",
    "Complète la commande « ouvre » et teste-la.",
    "Crée la commande « ferme »."
   ],
@@ -1360,17 +1313,8 @@ window.DEFIS = [
    ],
    "n": 6
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N2D1 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N2D1 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N2D1_eleve.mcworld",
+  "nom_monde": "Defi N2D1 eleve",
   "depart_py": "def on_chat_ouvre():\n    # À COMPLÉTER : ouvre la porte, puis affiche un message\n    pass\nplayer.on_chat(\"ouvre\", on_chat_ouvre)\n\n# À COMPLÉTER : crée la commande « ferme » (referme la porte, puis affiche un message)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -1406,8 +1350,9 @@ window.DEFIS = [
   "notion": "Événement du joueur + condition",
   "situation": "Le soir, les visiteurs se perdent. Quand on marche sur l'allée centrale, les dalles s'illuminent sous nos pas.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis l'allée et l'arche.",
-   "Fais le travail sur cette page (parties a à e) avant d'ouvrir Code Builder.",
+   "Fais le travail sur cette page (parties a à d) avant de compléter les blocs.",
    "Complète l'événement « lors du déplacement (marcher) ».",
    "Marche (sans courir ni voler) sur la ligne centrale, puis à côté : seul le centre s'allume."
   ],
@@ -1550,17 +1495,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N2D2 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N2D2 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N2D2_eleve.mcworld",
+  "nom_monde": "Defi N2D2 eleve",
   "depart_py": "def on_travelled_walk():\n    # À COMPLÉTER : seulement sur la ligne du milieu de l'allée,\n    #               transformer le bloc sous les pieds du joueur en pierre lumineuse\n    pass\nplayer.on_travelled(WALK, on_travelled_walk)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -1596,8 +1532,9 @@ window.DEFIS = [
   "notion": "Boucle « répéter », paramètre",
   "situation": "Le seigneur veut un rempart dont il choisit la longueur. Ton programme construit le mur colonne par colonne.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis les 2 tours.",
-   "Fais le travail sur cette page (parties a à e).",
+   "Fais le travail sur cette page (parties a à d).",
    "Complète la boucle et teste « mur 5 ».",
    "Tape la commande que tu as trouvée en c) : le mur doit rejoindre exactement la tour de fin."
   ],
@@ -1743,17 +1680,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N2D3 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N2D3 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N2D3_eleve.mcworld",
+  "nom_monde": "Defi N2D3 eleve",
   "depart_py": "def on_chat_mur(num1):\n    # À COMPLÉTER : construire num1 colonnes de pierre (3 blocs de haut),\n    #               côte à côte, à partir de la tour de départ\n    pass\nplayer.on_chat(\"mur\", on_chat_mur)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -1789,8 +1717,9 @@ window.DEFIS = [
   "notion": "Boucle avec compteur",
   "situation": "Le village veut une tour de guet. Tu choisis le nombre d'étages et ton programme les empile.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Teste « tour 1 », puis « tour 3 ».",
-   "Fais le travail sur cette page (parties a à e) avant d'ouvrir Code Builder.",
+   "Fais le travail sur cette page (parties a à d) avant de compléter les blocs.",
    "Place la porte, l'échelle et les fenêtres.",
    "Ajoute les créneaux."
   ],
@@ -1938,17 +1867,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N2D4 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N2D4 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N2D4_eleve.mcworld",
+  "nom_monde": "Defi N2D4 eleve",
   "depart_py": "def on_chat_tour(num1):\n    # À COMPLÉTER : empiler num1 étages creux de 5 × 5,\n    #               chacun 4 blocs plus haut que le précédent\n    # À COMPLÉTER : après la boucle, percer la porte du rez-de-chaussée\n    pass\nplayer.on_chat(\"tour\", on_chat_tour)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -1985,8 +1905,9 @@ window.DEFIS = [
   "notion": "Capteur → condition → actionneur",
   "situation": "Le jardin botanique veut une entrée sans contact : la porte s'ouvre seule quand un visiteur approche.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis le jardin et place la porte en fer.",
-   "Fais le travail sur cette page (parties a à e) avant d'ouvrir Code Builder.",
+   "Fais le travail sur cette page (parties a à d) avant de compléter les blocs.",
    "Complète le « si … sinon » dans la boucle « toujours ».",
    "Approche-toi de la porte, traverse, éloigne-toi."
   ],
@@ -2168,17 +2089,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N2D5 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N2D5 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N2D5_eleve.mcworld",
+  "nom_monde": "Defi N2D5 eleve",
   "depart_py": "def on_forever():\n    x = player.position().get_value(Axis.X)\n    z = player.position().get_value(Axis.Z)\n    # À COMPLÉTER : si le joueur est sur le bloc capteur ou dans le passage de la porte,\n    #               ouvrir la porte ; sinon la fermer\n    loops.pause(200)\nloops.forever(on_forever)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -2214,8 +2126,9 @@ window.DEFIS = [
   "notion": "Si / sinon avec un capteur (l'heure)",
   "situation": "Une maison économe : les lampes s'allument seules à la nuit et s'éteignent au lever du jour.",
   "route": [
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
    "Construis la maison complète.",
-   "Fais le travail sur cette page (parties a à e) avant d'ouvrir Code Builder.",
+   "Fais le travail sur cette page (parties a à d) avant de compléter les blocs.",
    "Complète le « si … sinon ».",
    "Tape « nuit » : les lampes s'allument. Tape « jour » : elles s'éteignent."
   ],
@@ -2469,17 +2382,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N2D6 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N2D6 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N2D6_eleve.mcworld",
+  "nom_monde": "Defi N2D6 eleve",
   "depart_py": "def on_chat_nuit():\n    gameplay.time_set(gameplay.time(NIGHT))\nplayer.on_chat(\"nuit\", on_chat_nuit)\n\ndef on_chat_jour():\n    gameplay.time_set(gameplay.time(DAY))\nplayer.on_chat(\"jour\", on_chat_jour)\n\ndef on_forever():\n    heure = gameplay.time_query(DAY_TIME)\n    # À COMPLÉTER : s'il fait nuit, allumer les 2 lampes ; sinon les éteindre\n    loops.pause(1000)\nloops.forever(on_forever)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -2515,7 +2419,8 @@ window.DEFIS = [
   "notion": "Boucle + séquence temporisée",
   "situation": "Le fort est entouré d'un fossé rempli d'eau. Un pont-levis se déploie planche par planche quand on le commande.",
   "route": [
-   "Fais le travail sur cette page (parties a à f) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
+   "Fais le travail sur cette page (parties a à e) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
    "Construis les 2 tours de garde.",
    "Complète les blocs de « pont » puis de « leve ».",
    "Teste : le pont doit se construire puis se retirer progressivement."
@@ -2736,17 +2641,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N3D1 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N3D1 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N3D1_eleve.mcworld",
+  "nom_monde": "Defi N3D1 eleve",
   "depart_py": "def on_chat_pont():\n    # À COMPLÉTER : poser les 4 rangées de planches une par une,\n    #               avec une pause entre chaque rangée\n    # À COMPLÉTER : prévenir que le pont est baissé\n    pass\nplayer.on_chat(\"pont\", on_chat_pont)\n\ndef on_chat_leve():\n    # À COMPLÉTER : retirer les rangées une par une,\n    #               en commençant par la dernière posée\n    pass\nplayer.on_chat(\"leve\", on_chat_leve)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -2782,7 +2678,8 @@ window.DEFIS = [
   "notion": "Variable, comparaison",
   "situation": "L'entrée du laboratoire est protégée par un digicode. Seul le bon code ouvre la porte, pendant 3 secondes.",
   "route": [
-   "Fais le travail sur cette page (parties a à f) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
+   "Fais le travail sur cette page (parties a à e) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
    "Construis le mur et la guérite.",
    "Complète les blocs, puis teste un bon et un mauvais code."
   ],
@@ -2987,17 +2884,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N3D2 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N3D2 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N3D2_eleve.mcworld",
+  "nom_monde": "Defi N3D2 eleve",
   "depart_py": "code_secret = 1234\n\ndef on_chat_code(num1):\n    # À COMPLÉTER : si le nombre tapé est le bon code, prévenir et ouvrir la porte 3 secondes ;\n    #               sinon prévenir que le code est faux\n    pass\nplayer.on_chat(\"code\", on_chat_code)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -3034,7 +2922,8 @@ window.DEFIS = [
   "notion": "Logique ET (OU, NON en bonus)",
   "situation": "Pour entrer dans la salle des machines, il faut deux clés : la porte ne s'ouvre que si les deux clés sont posées. Une clé = un bloc de diamant posé sur un emplacement de clé.",
   "route": [
-   "Fais le travail sur cette page (parties a à f) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
+   "Fais le travail sur cette page (parties a à e) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
    "Construis le sas et la salle.",
    "Complète les blocs et remplis le tableau : 0 clé, clé 1 seule, clé 2 seule, 2 clés."
   ],
@@ -3234,17 +3123,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N3D3 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N3D3 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N3D3_eleve.mcworld",
+  "nom_monde": "Defi N3D3 eleve",
   "depart_py": "def on_forever():\n    cle1 = blocks.test_for_block(DIAMOND_BLOCK, world(45, 10, 58))\n    # À COMPLÉTER : tester si la 2e clé est posée\n    # À COMPLÉTER : si les deux clés sont posées, ouvrir la porte ; sinon la fermer\n    loops.pause(500)\nloops.forever(on_forever)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -3281,7 +3161,8 @@ window.DEFIS = [
   "notion": "Variable booléenne, boucle + condition",
   "situation": "La banque protège son coffre : si quelqu'un marche sur la dalle piège, l'alarme se déclenche et les lampes clignotent jusqu'à ce qu'un gardien la coupe.",
   "route": [
-   "Fais le travail sur cette page (parties a à f) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
+   "Fais le travail sur cette page (parties a à e) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
    "Construis la salle forte.",
    "Complète les blocs, puis marche sur la dalle piège et sors-en : les lampes doivent continuer à clignoter.",
    "Tape « reset » pour couper l'alarme."
@@ -3556,17 +3437,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N3D4 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N3D4 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N3D4_eleve.mcworld",
+  "nom_monde": "Defi N3D4 eleve",
   "depart_py": "alarme = False\n\ndef on_forever():\n    global alarme\n    # À COMPLÉTER : si le joueur est sur la dalle piège et que l'alarme n'est pas déjà déclenchée,\n    #               déclencher l'alarme et prévenir\n    # À COMPLÉTER : tant que l'alarme est déclenchée, faire clignoter les 2 lampes\n    pass\nloops.forever(on_forever)\n\ndef on_chat_reset():\n    global alarme\n    # À COMPLÉTER : couper l'alarme et prévenir\n    pass\nplayer.on_chat(\"reset\", on_chat_reset)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -3605,7 +3477,8 @@ window.DEFIS = [
   "notion": "Variable qui augmente (compteur)",
   "situation": "Le musée veut savoir combien de visiteurs passent sous son portique d'entrée.",
   "route": [
-   "Fais le travail sur cette page (parties a à f) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
+   "Fais le travail sur cette page (parties a à e) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
    "Construis le portique et le hall.",
    "Complète les blocs, puis passe 3 fois sous le portique."
   ],
@@ -3827,17 +3700,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N3D5 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N3D5 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N3D5_eleve.mcworld",
+  "nom_monde": "Defi N3D5 eleve",
   "depart_py": "visiteurs = 0\ndeja_compte = False\n\ndef on_forever():\n    global visiteurs, deja_compte\n    x = player.position().get_value(Axis.X)\n    z = player.position().get_value(Axis.Z)\n    sur_capteur = x == 87 and z == 58\n    # À COMPLÉTER : quand le joueur arrive sur le bloc capteur, compter ce visiteur une seule fois\n    #               et afficher le total\n    # À COMPLÉTER : quand il quitte le bloc capteur, se préparer à compter le visiteur suivant\n    loops.pause(100)\nloops.forever(on_forever)\n\ndef on_chat_zero():\n    global visiteurs\n    # À COMPLÉTER : remettre le compteur à zéro et prévenir\n    pass\nplayer.on_chat(\"zero\", on_chat_zero)\n",
   "deja_la": null,
   "a_ajouter": null,
@@ -3876,7 +3740,8 @@ window.DEFIS = [
   "notion": "Fonction avec paramètres",
   "situation": "Un nouveau quartier sort de terre. Plutôt que de construire 4 fois la même maison, tu écris UNE fonction et tu l'appelles 4 fois.",
   "route": [
-   "Fais le travail sur cette page (parties a à f) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
+   "Démarre le défi : étapes 1 à 8 de « Démarrer un défi » (encadré « Avant de commencer »).",
+   "Fais le travail sur cette page (parties a à e) : lis le programme Python, réponds aux questions et écris l'algorithme en français.",
    "Complète la fonction maison, puis les appels dans « rue ».",
    "Tape « rue » : 4 maisons apparaissent.",
    "Aménage le quartier."
@@ -4097,17 +3962,8 @@ window.DEFIS = [
     }
    ]
   },
-  "ouvrir": {
-   "etapes": [
-    "Dans le jeu, appuie sur la touche C, choisis MakeCode, puis « Nouveau projet ». Nomme-le « Défi N3D6 » et valide.",
-    "En haut de Code Builder, clique sur l'onglet « Python ».",
-    "Clique dans le code, puis appuie sur Ctrl + A pour tout sélectionner.",
-    "Appuie sur Ctrl + V pour coller ton programme de départ (copié avec le bouton « Copier le programme ») : il remplace tout le code.",
-    "Clique sur l'onglet « Blocs » : ton programme apparaît en blocs. Compare-le avec le texte Python, puis lis-le avant de le compléter."
-   ],
-   "secours": "Le collage est abîmé. Reviens dans l'onglet « Python », Ctrl + A, puis recolle le programme sans rien modifier.",
-   "suite": "touche C, MakeCode, puis ouvre « Défi N3D6 » dans « Mes projets » (sur le même ordinateur seulement ; sinon, recommence le copier-coller)."
-  },
+  "fichier_monde": "N3D6_eleve.mcworld",
+  "nom_monde": "Defi N3D6 eleve",
   "depart_py": "def maison(x, z):\n    blocks.fill(PLANKS_OAK, world(x, 10, z), world(x + 4, 13, z + 4), FillOperation.HOLLOW)\n    # À COMPLÉTER : percer la porte au milieu de la façade\n    # À COMPLÉTER : poser 2 fenêtres en verre sur les côtés\n\ndef on_chat_rue():\n    maison(101, 53)\n    # À COMPLÉTER : construire une maison sur chacun des 3 autres blocs de départ\nplayer.on_chat(\"rue\", on_chat_rue)\n",
   "deja_la": null,
   "a_ajouter": null,

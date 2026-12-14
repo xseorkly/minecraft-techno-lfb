@@ -106,10 +106,21 @@
   add(`<div class="titre-defi"><h1>Défi ${D.code} · ${esc(D.titre)}</h1>
     <p class="meta">${NIV} · ${esc(D.duree)} · ${esc(D.notion)}</p></div>`);
 
-  add(`<section class="bloc"><h2>Avant de commencer</h2>
-    <p><button type="button" class="secondaire" id="ficheBtn">📄 Télécharger la fiche du défi (PDF)</button>
-    <a id="mondeLien" class="bouton secondaire" hidden>🌍 Télécharger le monde du défi</a>
-    <span id="mondeAbsent" class="aide">Le monde du défi n'est pas encore en ligne : ton professeur te le donne.</span></p>
+  // 14/12/2026 : « Avant de commencer » en tête (monde, programme à copier, blocs attendus),
+  // puis mission, Je construis, Je comprends, Je complète, Je teste (préambule : demarrer.html).
+  add(`<section class="bloc avant"><h2>Avant de commencer</h2>
+    <p class="rappel">🟢 À chaque séance, je suis les étapes 1 à 8 de la page <a href="demarrer.html?d=${D.code}"><strong>Démarrer un défi</strong></a> (avec les images).</p>
+    <ol class="avant-etapes">
+    <li><strong>Je télécharge le monde du défi</strong> (étape 1) : <a id="mondeLien" class="bouton" hidden>🌍 Télécharger le monde du défi</a>
+      <span id="mondeAbsent" class="aide">Le monde du défi n'est pas encore en ligne : ton professeur te le donne.</span><br>
+      <span class="aide">Le fichier s'appelle <code>${esc(D.fichier_monde)}</code> ; dans Minecraft, il apparaît dans <em>Mes mondes</em> sous le nom « ${esc(D.nom_monde)} ».</span></li>
+    <li><strong>Je copie mon programme de départ</strong> (étape 7), puis je le colle dans Code Builder, en Python, à la place du programme d'exemple :
+      <div class="deux-col"><div><pre class="python" id="progDepart">${esc(D.depart_py)}</pre>
+      <p><button type="button" id="copier">📋 Copier le programme</button> <span id="copie" class="aide"></span></p></div>
+      <div>${D.depart_img ? `<p class="aide"><strong>Ce que je dois voir dans « Blocs » (étape 8) :</strong></p><img class="blocs" src="${D.depart_img}" alt="Les blocs de départ">
+      <p class="aide">Les blocs gris « À compléter » sont seulement sur cette page : dans Code Builder, ce sont des lignes « # À COMPLÉTER » qui ne s'affichent pas en blocs.</p>` : ""}</div></div></li>
+    </ol>
+    <p><button type="button" class="secondaire" id="ficheBtn">📄 Télécharger la fiche du défi (PDF)</button></p>
     <p class="aide">Tes réponses sont gardées sur cet ordinateur au fur et à mesure (<span id="sauve" class="sauve">rien d'écrit pour l'instant</span>). Quand on te demande d'entourer, de cocher ou de tracer un trait, réponds dans les cases de la page.</p></section>`);
 
   add(`<section class="bloc"><h2>La mission</h2><p>${esc(D.situation)}</p>
@@ -122,21 +133,28 @@
 
   add(`<section class="bloc"><h2>1. Je construis</h2>${liste(D.construction)}</section>`);
 
-  add(`<section class="bloc"><h2>2. Je programme</h2><p>${esc(D.prog_but)}</p><p><em>${esc(D.part)}</em></p>
+  add(`<section class="bloc"><h2>2. Je comprends</h2><p>${esc(D.prog_but)}</p><p><em>${esc(D.part)}</em></p>
     <div class="algo"><strong>Mots utiles</strong>${D.mots.map(m => `<div><b>${esc(m[0])}</b> : ${esc(m[1])}</div>`).join("")}</div>
     ${D.encadre ? `<div class="encadre"><strong>${esc(D.encadre.titre)}</strong><ul>${D.encadre.lignes.map(l => `<li>${esc(l)}</li>`).join("")}</ul>${D.encadre.img ? `<img class="blocs" src="${D.encadre.img}" alt="Schéma de la position relative">` : ""}</div>` : ""}
-    <p><strong>Sur cette page d'abord :</strong> fais les parties ${D.niveau === "N3" ? "a) à f)" : "a) à e)"} avant d'ouvrir Code Builder.</p>`);
-  PDF.push({ h2: "2. Je programme" });
+    <p><strong>Sur cette page d'abord :</strong> fais les parties ${D.niveau === "N3" ? "a) à e)" : "a) à d)"} avant de compléter les blocs dans Code Builder.</p>`);
+  PDF.push({ h2: "2. Je comprends" });
 
   if (D.python) {
     add(sous("Je lis le programme Python complet"));
     add(`<p>Voici le programme terminé, écrit en Python. Lis-le ligne par ligne.</p><pre class="python">${esc(D.python)}</pre>`);
   }
   add(sous("Je découvre les blocs de mon programme de départ"));
-  add(`<p>Voici les blocs que tu trouveras dans Code Builder. Les blocs gris « À compléter » disent ce que tu dois ajouter (dans Code Builder, c'est un commentaire). Lis-les, puis réponds.</p>`);
+  add(`<p>Voici les blocs de ton programme de départ (ceux que tu as collés dans Code Builder). Les blocs gris « À compléter » disent ce que tu dois ajouter. Lis-les, puis réponds.</p>`);
   if (D.depart_img) add(`<img class="blocs" src="${D.depart_img}" alt="Blocs de départ">`);
   add(elements(D.decouvre, "dec"));
 
+  add(sous(D.activite.titre));
+  add(`<p>${esc(D.activite.consigne)}</p>`);
+  PDF.push({ t: D.activite.consigne });
+  add(elements(D.activite.elements, "act") + `</section>`);
+
+  add(`<section class="bloc"><h2>3. Je complète</h2>`);
+  PDF.push({ h2: "3. Je complète" });
   add(sous("Je complète les cases des blocs"));
   add(`<p>${esc(D.completer.consigne)} Les cases blanches sont à remplir ; « ? bloc à trouver ? » est un bloc entier à écrire.</p>`);
   if (D.completer.img) { add(`<img class="blocs" src="${D.completer.img}" alt="Bloc à compléter">`); PDF.push({ img: D.completer.img }); }
@@ -148,14 +166,6 @@
     PDF.push({ qa: [lab, "cmp" + i] });
   });
   add(`</div>`);
-
-  add(sous(D.activite.titre));
-  add(`<p>${esc(D.activite.consigne)}</p>`);
-  PDF.push({ t: D.activite.consigne });
-  add(elements(D.activite.elements, "act"));
-
-  add(sous("Et si… ? Je modifie, je transfère"));
-  add(elements(D.transfert, "tr"));
 
   add(sous("Je complète l'algorithme en français"));
   if (D.algo.type === "ordre") {
@@ -180,22 +190,18 @@
     PDF.push({ algo: L });
   }
 
-  add(sous("J'installe mon programme de départ dans Code Builder", false));
-  add(`<p><strong>Ton programme de départ :</strong> le texte Python à copier et, à côté, les mêmes blocs. C'est ce que tu dois voir dans l'onglet « Blocs » ; si le copier-coller ne marche pas, tu peux aussi reproduire ces blocs à la main.</p>
-    <div class="deux-col"><div><pre class="python" id="progDepart">${esc(D.depart_py)}</pre>
-    <p><button type="button" id="copier">📋 Copier le programme</button> <span id="copie" class="aide"></span></p></div>
-    <div>${D.depart_img ? `<img class="blocs" src="${D.depart_img}" alt="Les mêmes blocs MakeCode">` : ""}</div></div>`);
-  add(liste(D.ouvrir.etapes, true));
-  add(`<p><strong>Code Builder refuse de passer en Blocs ?</strong> ${esc(D.ouvrir.secours)}</p>`);
-  if (D.ouvrir.suite) add(`<p><strong>À la séance suivante :</strong> ${esc(D.ouvrir.suite)}</p>`);
-
-  add(sous("Je complète les blocs", false));
+  add(sous("Je complète les blocs dans Code Builder", false));
   if (D.deja_la) add(`<p>Blocs déjà présents :</p>${liste(D.deja_la)}<p>Blocs à ajouter :</p>${liste(D.a_ajouter)}`);
   else add(`<p>Idées de blocs (attention, ils ne servent pas tous) :</p><p class="idees">${D.idees.map(x => `<span>${esc(x)}</span>`).join("")}</p>`);
-  add(`<p>Suis ton algorithme : chaque ligne que tu as écrite devient un bloc. Les blocs se trouvent dans les catégories à gauche de Code Builder ; fais-les glisser dans la zone de travail.</p>`);
+  add(`<p>Suis ton algorithme : chaque ligne que tu as écrite devient un bloc. Les blocs se trouvent dans les catégories à gauche de Code Builder ; fais-les glisser dans la zone de travail.</p>
+    <p class="aide">Ton programme a disparu ou s'est mélangé ? Recommence les étapes 5 à 8 de <a href="demarrer.html?d=${D.code}">Démarrer un défi</a> avec le bouton « Copier le programme » en haut de la page.</p></section>`);
 
+  add(`<section class="bloc"><h2>4. Je teste</h2>`);
+  PDF.push({ h2: "4. Je teste" });
   add(sous("Je lance et je teste", false));
-  add(liste(D.tester, true) + `</section>`);
+  add(liste(D.tester, true));
+  add(sous("Et si… ? Je modifie, je transfère"));
+  add(elements(D.transfert, "tr") + `</section>`);
 
   add(`<section class="bloc"><h2>Je retiens</h2><p>Complète la phrase, puis vérifie-la avec ton professeur.</p>`);
   PDF.push({ h2: "Je retiens" });

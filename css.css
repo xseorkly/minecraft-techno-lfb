@@ -174,3 +174,21 @@ td.ia{min-width:9em;font-size:.9rem}
 td.ia details summary{cursor:pointer;color:#002b5c}
 td.ia .comm{font-size:.82rem;color:#3b4458;background:#f4f6fa;border-radius:4px;padding:6px 8px;margin:4px 0;max-width:26em;white-space:normal}
 td.ia button.reprendre{margin:2px 0 0;padding:2px 8px;font-size:.8rem;background:#fff;color:#002b5c;border:1px solid #002b5c}
+footer.pied .credit{font-size:.85rem;margin:10px 0 0;opacity:.9}
+/* « Démarrer un défi » et encadré « Avant de commencer » (14/12/2026) */
+.dem-etapes{list-style:none;padding:0;margin:0}
+.dem-etapes>li{display:flex;gap:16px;align-items:flex-start;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid #e3e3e3}
+.dem-n{flex:none;width:44px;height:44px;border-radius:50%;background:#d6001c;color:#fff;font-weight:800;font-size:1.35rem;display:grid;place-items:center}
+.dem-c{flex:1;min-width:0}
+.dem-c h3{margin:.3em 0 .3em;border:none}
+.dem-img{display:grid;gap:12px;grid-template-columns:1fr}
+.dem-img.n2{grid-template-columns:1fr 1fr}.dem-img.n3{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:700px){.dem-img.n2,.dem-img.n3{grid-template-columns:1fr}}
+.dem-img img{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;display:block}
+.depannage{border:3px solid #d6001c}.depannage h2{color:#d6001c}
+.depannage dt{font-weight:700;margin-top:.6em}.depannage dd{margin:0 0 0 1em}
+.lead{font-size:1.05rem}
+.avant{border:3px solid var(--niv)}
+.avant .rappel{background:#eef6ee;border-radius:8px;padding:10px 14px;font-size:1.05rem}
+.avant-etapes{padding-left:1.4em}.avant-etapes>li{margin:10px 0}
+.play{font-weight:400}
