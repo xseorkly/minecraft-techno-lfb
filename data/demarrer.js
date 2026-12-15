@@ -35,7 +35,7 @@ window.DEMARRER = {
   },
   {
    "titre": "J'ouvre Code Builder",
-   "texte": "Dans le jeu, j'appuie sur la touche C. Je choisis MakeCode, puis je clique sur « Nouveau projet ».",
+   "texte": "Dans le jeu, j'appuie sur la touche C. Je choisis MakeCode, puis je clique sur « Nouveau projet ». Tout de suite, en bas de Code Builder, j'écris le nom de mon projet : NxDy_Prénom_Nom. Ensuite, MakeCode enregistre mon programme tout seul sur cet ordinateur.",
    "img": [
     "img/demarrer/05_nouveau_projet.png"
    ]
@@ -88,7 +88,7 @@ window.DEMARRER = {
   ],
   [
    "À la séance suivante",
-   "Sur le même ordinateur : j'ouvre mon monde dans « Mes mondes », touche C, MakeCode, et je retrouve mon projet dans « Mes projets ». Sur un autre ordinateur : je recommence à l'étape 1."
+   "Sur le même ordinateur : j'ouvre mon monde dans « Mes mondes », touche C, MakeCode, et je retrouve mon projet NxDy_Prénom_Nom dans « Mes projets ». Sur un autre ordinateur, mon projet n'y est pas (on ne peut pas l'exporter) : je recommence à l'étape 1."
   ]
  ]
 };

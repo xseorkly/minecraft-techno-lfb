@@ -217,12 +217,12 @@
   D.criteres.forEach((c, i) => PDF.push({ coche: [c, "v" + i] }));
 
   add(`<section class="bloc"><h2>Je sauvegarde mon travail dans Minecraft</h2>
-    <p>Ton travail est en deux morceaux : <strong>ton programme</strong> (dans Code Builder) et <strong>ton monde</strong> (ce que tu as construit). Le monde ne contient pas le programme : sauvegarde les deux.</p>
-    <h3>Mon programme</h3>
+    <p>Ton travail est en deux morceaux : <strong>ton programme</strong> (dans Code Builder) et <strong>ton monde</strong> (ce que tu as construit). Le monde ne contient pas le programme.</p>
+    <h3>Mon programme : il s'enregistre tout seul</h3>
     <ol>
-      <li>Dans Code Builder, en bas, écris le nom de ton projet : <code>${D.code}_Prénom_Nom</code>. MakeCode l'enregistre tout seul sur cet ordinateur.</li>
-      <li>Pour l'emporter, clique sur la disquette 💾 à côté du nom : un fichier <code>.mkcd</code> est téléchargé.</li>
-      <li>Pour le retrouver plus tard : Code Builder, MakeCode, <em>Importer</em>, puis <em>Importer un fichier</em> et choisis ton fichier.</li>
+      <li>Dès le début (étape 5 de <a href="demarrer.html?d=${D.code}">Démarrer un défi</a>), écris le nom de ton projet en bas de Code Builder : <code>${D.code}_Prénom_Nom</code>.</li>
+      <li>Ensuite, MakeCode enregistre ton programme tout seul sur cet ordinateur. Tu n'as rien d'autre à faire : il n'y a pas de bouton pour l'enregistrer ni pour l'exporter.</li>
+      <li>À la séance suivante, sur le même ordinateur : touche C, MakeCode, puis ouvre <code>${D.code}_Prénom_Nom</code> dans <em>Mes projets</em>. Sur un autre ordinateur, ton projet n'y est pas : recolle le programme de départ (étapes 5 à 8) et refais tes blocs.</li>
     </ol>
     <h3>Mon monde</h3>
     <ol>
